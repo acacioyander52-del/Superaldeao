@@ -5,11 +5,13 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Super Aldeão | Central de Mods</title>
   
+  <!-- Fontes do Google -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&family=Rajdhani:wght@600;700&display=swap" rel="stylesheet">
 
   <style>
+    /* Variáveis de Cores */
     :root {
       --bg-dark: #0d130e;
       --card-bg: #162217;
@@ -20,6 +22,7 @@
       --border-color: #065f46;
     }
 
+    /* Reset Padrão (Corrigido de '-' para '*') */
     * {
       box-sizing: border-box;
       margin: 0;
@@ -34,6 +37,7 @@
       padding: 0 20px;
     }
 
+    /* Cabeçalho */
     header {
       max-width: 900px;
       margin: 40px auto 30px auto;
@@ -58,6 +62,7 @@
       font-size: 1.2rem;
     }
 
+    /* Grade de Cards */
     .container {
       max-width: 900px;
       margin: 0 auto 50px auto;
@@ -96,6 +101,7 @@
     .card h3 {
       font-size: 1.4rem;
       margin-bottom: 8px;
+      text-transform: capitalize;
     }
 
     .card p {
@@ -105,6 +111,7 @@
       flex-grow: 1;
     }
 
+    /* Botão de Download */
     .btn-mediafire {
       display: block;
       text-align: center;
@@ -124,6 +131,7 @@
       color: #fff;
     }
 
+    /* Rodapé */
     footer {
       text-align: center;
       padding: 20px;
@@ -134,87 +142,112 @@
 </head>
 <body>
 
+  <!-- CABEÇALHO -->
   <header>
     <h1>SUPER ALDEÃO</h1>
     <p>Escolha o mod e clique no botão para baixar direto no Mediafire!</p>
   </header>
 
+  <!-- CONTEÚDO PRINCIPAL (CARDS) -->
   <main class="container">
 
+    <!-- Card 1 -->
     <div class="card">
       <div>
-        <span class="card-version">Minecraft bedrock</span>
-        <h3>bosses rise</h3>
-        <p>Adiciona novos bosses colossais intens e mecânicas novas.</p>
+        <span class="card-version">Minecraft Bedrock</span>
+        <h3>Bosses Rise</h3>
+        <p>Adiciona novos bosses colossais, itens e mecânicas novas.</p>
       </div>
-      <a href="https://www.mediafire.com/file/cxlvmf39e8h47et/Bosses_Rise_Add-On_%2528addon%2529.mcaddon/file" target="_blank" class="btn-mediafire">Baixar Mod 1</a>
+      <a href="https://www.mediafire.com/file/cxlvmf39e8h47et/Bosses_Rise_Add-On_%2528addon%2529.mcaddon/file" target="_blank" class="btn-mediafire">Baixar no Mediafire</a>
     </div>
 
+    <!-- Card 2 -->
     <div class="card">
       <div>
-        <span class="card-version">Minecraft bedrock</span>
-        <h3>Mod viltrumite</h3>
-        <p>adiciona viltrumite capitão patria e alguns bosses.</p>
+        <span class="card-version">Minecraft Bedrock</span>
+        <h3>Mod Viltrumite</h3>
+        <p>Adiciona Viltrumite, Capitão Pátria e alguns bosses.</p>
       </div>
-      <a href="https://www.mediafire.com/file/scns0e8wbsrnhmu/%255BAqua%255DViltrumate_adodn_V1.3.2%255Bfix_bug%255D.mcaddon/file" target="_blank" class="btn-mediafire">Baixar Mod 2</a>
+      <a href="https://www.mediafire.com/file/scns0e8wbsrnhmu/%255BAqua%255DViltrumate_adodn_V1.3.2%255Bfix_bug%255D.mcaddon/file" target="_blank" class="btn-mediafire">Baixar no Mediafire</a>
     </div>
 
+    <!-- Card 3 -->
     <div class="card">
       <div>
-        <span class="card-version">Minecraft bedrock</span>
-        <h3>secrets of berk</h3>
-        <p>adiciona uma infinidade de dragões fiéis ao filme.</p>
+        <span class="card-version">Minecraft Bedrock</span>
+        <h3>Secrets of Berk</h3>
+        <p>Adiciona uma infinidade de dragões fiéis ao filme.</p>
       </div>
-      <a href="https://www.mediafire.com/file/jmndofz8yzhtvno/Secrets_Of_Berk_V1.mcaddon/file" target="_blank" class="btn-mediafire">Baixar Mod 3</a>
+      <a href="https://www.mediafire.com/file/jmndofz8yzhtvno/Secrets_Of_Berk_V1.mcaddon/file" target="_blank" class="btn-mediafire">Baixar no Mediafire</a>
     </div>
-<div class="card">
-    <div>
+
+    <!-- Card 4 -->
+    <div class="card">
+      <div>
         <span class="card-version">Minecraft Bedrock</span>
-        <h3>shader textura para bedrock</h3>
-        <p>uma textura que simula uma shader para seu bedrock.</p>
+        <h3>Shader Textura para Bedrock</h3>
+        <p>Uma textura que simula uma shader para seu Bedrock.</p>
+      </div>
+      <a href="https://www.mediafire.com/file/jzz91azu0cxiadu/newb-classic-16.54-merged.mcpack/file" target="_blank" class="btn-mediafire">Baixar no Mediafire</a>
     </div>
-    <a href="https://www.mediafire.com/file/jzz91azu0cxiadu/newb-classic-16.54-merged.mcpack/file" target="_blank" class="btn-mediafire">Baixar no Mediafire</a>
-</div>
-   <div class="card">
+
+    <!-- Card 5 -->
+    <div class="card">
+      <div>
         <span class="card-version">Minecraft Bedrock</span>
-        <h3>mowzies bedrock</h3>
-        <p>o addon oficial adaptado para seu bedrock.</p>
+        <h3>Mowzie's Bedrock</h3>
+        <p>O addon oficial adaptado para seu Bedrock.</p>
+      </div>
+      <a href="https://www.mediafire.com/file/2d27em8nzxjqt1j/Mowzie%25E2%2580%2599s_Mobs_Add-On_1.1_%2528addon%2529.mcaddon/file" target="_blank" class="btn-mediafire">Baixar no Mediafire</a>
     </div>
-    <a href="https://www.mediafire.com/file/2d27em8nzxjqt1j/Mowzie%25E2%2580%2599s_Mobs_Add-On_1.1_%2528addon%2529.mcaddon/file" target="_blank" class="btn-mediafire">Baixar no Mediafire</a>
- </div> 
-  <div class="card">
+
+    <!-- Card 6 -->
+    <div class="card">
+      <div>
         <span class="card-version">Minecraft Bedrock</span>
-        <h3>backrooms</h3>
-        <p>adiciona os backrooms diretamente no seu Minecraft.</p>
+        <h3>Backrooms</h3>
+        <p>Adiciona as Backrooms diretamente no seu Minecraft.</p>
+      </div>
+      <a href="https://www.mediafire.com/file/fcpz749wskgf9ch/BACKROOMS_Add-On_%2528addon%2529.mcaddon/file" target="_blank" class="btn-mediafire">Baixar no Mediafire</a>
     </div>
-    <a href="https://www.mediafire.com/file/fcpz749wskgf9ch/BACKROOMS_Add-On_%2528addon%2529.mcaddon/file" target="_blank" class="btn-mediafire">Baixar no Mediafire</a>
-   </div> 
-<div class="card">
+
+    <!-- Card 7 -->
+    <div class="card">
+      <div>
         <span class="card-version">Minecraft Bedrock</span>
-        <h3>abyss dimension</h3></h3>
-        <p>adiciona uma nlva dimensão repleta de desafios sombrios.</p>
+        <h3>Abyss Dimension</h3>
+        <p>Adiciona uma nova dimensão repleta de desafios sombrios.</p>
+      </div>
+      <!-- ATENÇÃO: Este link está igual ao do Backrooms, lembre-se de trocar pelo link correto do Abyss Dimension -->
+      <a href="https://www.mediafire.com/file/fcpz749wskgf9ch/BACKROOMS_Add-On_%2528addon%2529.mcaddon/file" target="_blank" class="btn-mediafire">Baixar no Mediafire</a>
     </div>
-    <a href="https://www.mediafire.com/file/fcpz749wskgf9ch/BACKROOMS_Add-On_%2528addon%2529.mcaddon/file" target="_blank" class="btn-mediafire">Baixar no Mediafire</a>
- 
-    <<div class="card">
-        <span class="card-version">Minecraft Bedrock</span>
-        <h3>toolcoin nova versão</h3></h3>
-        <p>baixe Addos pagos de graça.</p>
+
+    <!-- Card 8 -->
+    <div class="card">
+      <div>
+        <span class="card-version">App / Android</span>
+        <h3>ToolCoin Nova Versão</h3>
+        <p>Baixe addons pagos de graça.</p>
+      </div>
+      <a href="https://www.mediafire.com/file/9xohu8gm1dnpv0e/ToolCoin+v1.6.2.apk/file" target="_blank" class="btn-mediafire">Baixar no Mediafire</a>
     </div>
-    <a href="https://www.mediafire.com/file/9xohu8gm1dnpv0e/ToolCoin+v1.6.2.apk/file" target="_blank" class="btn-mediafire">Baixar no Mediafire</a>
-   </div> 
-       <<div class="card">
-        <span class="card-version">Minecraft Bedrock</span>
-        <h3>joya app</h3></h3>
-        <p>sua mais nova rede social.</p>
+
+    <!-- Card 9 -->
+    <div class="card">
+      <div>
+        <span class="card-version">App / Android</span>
+        <h3>Joya App</h3>
+        <p>Sua mais nova rede social.</p>
+      </div>
+      <a href="https://www.mediafire.com/file/90z0qaqibgl91rh/Joya_%25281%2529.apk/file" target="_blank" class="btn-mediafire">Baixar no Mediafire</a>
     </div>
-    <a href="https://www.mediafire.com/file/90z0qaqibgl91rh/Joya_%25281%2529.apk/file" target="_blank" class="btn-mediafire">Baixar no Mediafire</a>
-   </div> 
+
+  </main>
+
+  <!-- RODAPÉ -->
   <footer>
     <p>© Super Aldeão - Todos os direitos reservados.</p>
   </footer>
 
 </body>
 </html>
-
-                                    
