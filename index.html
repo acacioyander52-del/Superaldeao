@@ -1,253 +1,303 @@
 <!DOCTYPE html>
 <html lang="pt-BR">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Super Aldeão | Central de Mods</title>
-  
-  <!-- Fontes do Google -->
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&family=Rajdhani:wght@600;700&display=swap" rel="stylesheet">
-
-  <style>
-    /* Variáveis de Cores */
-    :root {
-      --bg-dark: #0d130e;
-      --card-bg: #162217;
-      --emerald-green: #10b981;
-      --emerald-hover: #059669;
-      --text-color: #ecfdf5;
-      --text-muted: #a7f3d0;
-      --border-color: #065f46;
-    }
-
-    /* Reset Padrão (Corrigido de '-' para '*') */
-    * {
-      box-sizing: border-box;
-      margin: 0;
-      padding: 0;
-    }
-
-    body {
-      font-family: 'Rajdhani', sans-serif;
-      background-color: var(--bg-dark);
-      color: var(--text-color);
-      line-height: 1.5;
-      padding: 0 20px;
-    }
-
-    /* Cabeçalho */
-    header {
-      max-width: 900px;
-      margin: 40px auto 30px auto;
-      text-align: center;
-      background: var(--card-bg);
-      padding: 30px;
-      border-radius: 16px;
-      border: 2px solid var(--border-color);
-      box-shadow: 0 10px 25px rgba(16, 185, 129, 0.1);
-    }
-
-    header h1 {
-      font-family: 'Press Start 2P', cursive;
-      font-size: 1.8rem;
-      color: var(--emerald-green);
-      margin-bottom: 15px;
-      text-shadow: 2px 2px 0px #000;
-    }
-
-    header p {
-      color: var(--text-muted);
-      font-size: 1.2rem;
-    }
-
-    /* Grade de Cards */
-    .container {
-      max-width: 900px;
-      margin: 0 auto 50px auto;
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
-      gap: 20px;
-    }
-
-    .card {
-      background-color: var(--card-bg);
-      border-radius: 12px;
-      padding: 20px;
-      border: 2px solid var(--border-color);
-      display: flex;
-      flex-direction: column;
-      justify-content: space-between;
-      transition: transform 0.2s ease, border-color 0.2s ease;
-    }
-
-    .card:hover {
-      transform: translateY(-5px);
-      border-color: var(--emerald-green);
-    }
-
-    .card-version {
-      background-color: rgba(16, 185, 129, 0.15);
-      color: var(--emerald-green);
-      padding: 4px 10px;
-      border-radius: 6px;
-      font-weight: 700;
-      font-size: 0.9rem;
-      display: inline-block;
-      margin-bottom: 12px;
-    }
-
-    .card h3 {
-      font-size: 1.4rem;
-      margin-bottom: 8px;
-      text-transform: capitalize;
-    }
-
-    .card p {
-      color: var(--text-muted);
-      font-size: 0.95rem;
-      margin-bottom: 20px;
-      flex-grow: 1;
-    }
-
-    /* Botão de Download */
-    .btn-mediafire {
-      display: block;
-      text-align: center;
-      background-color: var(--emerald-green);
-      color: #000;
-      padding: 12px;
-      border-radius: 8px;
-      text-decoration: none;
-      font-weight: 700;
-      font-size: 1rem;
-      text-transform: uppercase;
-      transition: background-color 0.2s ease;
-    }
-
-    .btn-mediafire:hover {
-      background-color: var(--emerald-hover);
-      color: #fff;
-    }
-
-    /* Rodapé */
-    footer {
-      text-align: center;
-      padding: 20px;
-      color: var(--text-muted);
-      font-size: 0.9rem;
-    }
-  </style>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Super Aldeão | Central de Mods</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&family=Rajdhani:wght@500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#0a100b;--surface:#121c14;--surface2:#17251a;--line:#1f3a27;--accent:#10b981;--accent2:#34d399;--text:#ecfdf5;--muted:#9fd8bc;--onaccent:#04130b;--glow:rgba(16,185,129,.18)}
+@media (prefers-color-scheme:light){:root:not([data-theme="dark"]){--bg:#f2faf5;--surface:#fff;--surface2:#e8f6ee;--line:#bfe3cd;--accent:#059669;--accent2:#047857;--text:#0b2415;--muted:#3b6b4f;--onaccent:#fff;--glow:rgba(5,150,105,.15)}}
+:root[data-theme="light"]{--bg:#f2faf5;--surface:#fff;--surface2:#e8f6ee;--line:#bfe3cd;--accent:#059669;--accent2:#047857;--text:#0b2415;--muted:#3b6b4f;--onaccent:#fff;--glow:rgba(5,150,105,.15)}
+:root[data-theme="dark"]{color-scheme:dark}
+*{box-sizing:border-box;margin:0;padding:0}
+:root{padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+html{scroll-behavior:smooth}
+body{font-family:'Rajdhani',system-ui,sans-serif;background:var(--bg);color:var(--text);line-height:1.5;font-size:17px;background-image:radial-gradient(circle at 50% -10%,var(--glow),transparent 55%)}
+a{color:inherit;text-decoration:none}
+.wrap{max-width:1080px;margin:0 auto;padding:0 20px}
+nav{position:sticky;top:env(safe-area-inset-top,0px);z-index:10;background:color-mix(in srgb,var(--bg) 85%,transparent);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+nav .wrap{display:flex;align-items:center;justify-content:space-between;height:60px}
+.logo{font-family:'Press Start 2P',monospace;font-size:.78rem;color:var(--accent)}
+.links{display:flex;gap:22px;align-items:center;font-weight:600}
+.links a:hover{color:var(--accent)}
+.pill{background:#e11d1d;color:#fff;padding:7px 14px;border-radius:999px;font-weight:700;font-size:.95rem}
+.pill:hover{background:#c41212;color:#fff!important}
+@media(max-width:600px){.links a:not(.pill){display:none}}
+.hero{text-align:center;padding:72px 0 48px}
+.badge{display:inline-block;border:1px solid var(--line);background:var(--surface);color:var(--accent2);padding:5px 14px;border-radius:999px;font-weight:700;font-size:.9rem;margin-bottom:22px}
+.hero h1{font-family:'Press Start 2P',monospace;font-size:clamp(1.5rem,5.5vw,3rem);line-height:1.3;color:var(--accent);text-shadow:3px 3px 0 rgba(0,0,0,.45);margin-bottom:20px}
+.hero p{max-width:600px;margin:0 auto 30px;color:var(--muted);font-size:1.25rem}
+.cta{display:flex;gap:12px;justify-content:center;flex-wrap:wrap}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;padding:13px 24px;border-radius:10px;font-weight:700;font-size:1.05rem;text-transform:uppercase;letter-spacing:.3px;transition:.2s;border:2px solid transparent;cursor:pointer;font-family:inherit}
+.btn-main{background:var(--accent);color:var(--onaccent)}
+.btn-main:hover{background:var(--accent2);transform:translateY(-2px)}
+.btn-yt{background:#e11d1d;color:#fff}
+.btn-yt:hover{background:#c41212;transform:translateY(-2px)}
+.btn-ghost{border-color:var(--line);color:var(--text);background:var(--surface)}
+.stats{display:flex;justify-content:center;gap:44px;margin-top:46px;flex-wrap:wrap}
+.stats b{display:block;font-family:'Press Start 2P',monospace;font-size:1.2rem;color:var(--accent)}
+.stats span{color:var(--muted);font-weight:600}
+section{padding:36px 0}
+.tools{display:flex;gap:14px;flex-wrap:wrap;align-items:center;justify-content:space-between;margin-bottom:26px}
+.chips{display:flex;gap:8px;flex-wrap:wrap}
+.chip{background:var(--surface);border:1px solid var(--line);color:var(--text);padding:8px 16px;border-radius:999px;font-weight:700;font-family:inherit;font-size:.95rem;cursor:pointer;transition:.2s}
+.chip:hover{border-color:var(--accent)}
+.chip.on{background:var(--accent);color:var(--onaccent);border-color:var(--accent)}
+.search{flex:1;min-width:200px;max-width:320px;background:var(--surface);border:1px solid var(--line);color:var(--text);padding:10px 16px;border-radius:10px;font-family:inherit;font-size:1rem}
+.search:focus{outline:2px solid var(--accent);border-color:transparent}
+h2{font-family:'Press Start 2P',monospace;font-size:1.05rem;color:var(--accent);margin-bottom:22px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:20px}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:22px;display:flex;flex-direction:column;gap:10px;transition:.2s}
+.card:hover{transform:translateY(-5px);border-color:var(--accent);box-shadow:0 12px 28px var(--glow)}
+.ico{width:52px;height:52px;border-radius:12px;background:var(--surface2);display:grid;place-items:center;font-size:1.7rem;border:1px solid var(--line)}
+.tag{align-self:flex-start;font-size:.8rem;font-weight:700;color:var(--accent2);background:var(--surface2);padding:3px 10px;border-radius:6px}
+.card h3{font-size:1.35rem;line-height:1.2}
+.card p{color:var(--muted);font-size:1rem;flex:1}
+.card .btn{padding:11px;font-size:.95rem}
+.btn[aria-disabled="true"]{background:var(--surface2);color:var(--muted);cursor:not-allowed;pointer-events:none}
+.empty{display:none;text-align:center;color:var(--muted);padding:40px 0}
+.yt{background:linear-gradient(135deg,var(--surface),var(--surface2));border:1px solid var(--line);border-radius:18px;padding:40px 24px;text-align:center}
+.yt h2{margin-bottom:14px}
+.yt p{color:var(--muted);max-width:520px;margin:0 auto 24px;font-size:1.15rem}
+.how ol{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:16px;list-style:none;counter-reset:s}
+.how li{counter-increment:s;background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:20px 20px 20px 64px;position:relative;color:var(--muted)}
+.how li::before{content:counter(s);position:absolute;left:18px;top:50%;transform:translateY(-50%);width:34px;height:34px;border-radius:8px;background:var(--accent);color:var(--onaccent);display:grid;place-items:center;font-family:'Press Start 2P',monospace;font-size:.8rem}
+.how li b{color:var(--text);display:block}
+.tabs{display:flex;gap:10px;justify-content:center;margin:10px 0 18px;flex-wrap:wrap}
+.tab{background:var(--surface);border:1px solid var(--line);color:var(--text);padding:12px 22px;border-radius:12px;font-family:inherit;font-weight:700;font-size:1.05rem;cursor:pointer;transition:.2s}
+.tab:hover{border-color:var(--accent)}
+.tab.on{background:var(--accent);color:var(--onaccent);border-color:var(--accent)}
+[hidden]{display:none!important}
+.lead{color:var(--muted);margin:-8px 0 20px;font-size:1.15rem}
+.form{display:grid;gap:14px;max-width:560px}
+.form label{display:grid;gap:6px;font-weight:700}
+.form input,.form textarea{background:var(--surface);border:1px solid var(--line);color:var(--text);padding:11px 14px;border-radius:10px;font-family:inherit;font-size:1rem;width:100%}
+.form input:focus,.form textarea:focus{outline:2px solid var(--accent);border-color:transparent}
+.done{margin-top:26px;max-width:560px;background:var(--surface);border:1px solid var(--accent);border-radius:14px;padding:20px;display:grid;gap:14px}
+.done pre{white-space:pre-wrap;word-break:break-word;font-family:inherit;color:var(--muted);background:var(--surface2);padding:14px;border-radius:10px}
+footer{border-top:1px solid var(--line);margin-top:30px;padding:30px 0;text-align:center;color:var(--muted);font-size:.95rem}
+footer .f{display:flex;gap:20px;justify-content:center;margin-bottom:10px;font-weight:700}
+footer a:hover{color:var(--accent)}
+</style>
 </head>
 <body>
 
-  <!-- CABEÇALHO -->
-  <header>
-    <h1>SUPER ALDEÃO</h1>
-    <p>Escolha o mod e clique no botão para baixar direto no Mediafire!</p>
-  </header>
+<nav><div class="wrap">
+  <a class="logo" href="#topo">⛏ SUPER ALDEÃO</a>
+  <div class="links">
+    <a href="#downloads">Downloads</a>
+    <a href="#sugerir">Sugerir addon</a>
+    <a href="#como">Como instalar</a>
+    <a class="pill yt-link" target="_blank" rel="noopener">▶ YouTube</a>
+  </div>
+</div></nav>
 
-  <!-- CONTEÚDO PRINCIPAL (CARDS) -->
-  <main class="container">
+<header class="hero" id="topo"><div class="wrap">
+  <span class="badge">🟢 Atualizado em dezembro de 2026</span>
+  <h1>CENTRAL DE MODS<br>PARA BEDROCK</h1>
+  <p>Addons, texturas e apps selecionados para o seu Minecraft. Escolha, baixe e jogue.</p>
+  <div class="cta">
+    <a class="btn btn-main" href="#downloads">Ver downloads</a>
+    <a class="btn btn-yt yt-link" target="_blank" rel="noopener">▶ Inscreva-se no canal</a>
+  </div>
+  <div class="stats">
+    <div><b id="n-total">0</b><span>Downloads</span></div>
+    <div><b>100%</b><span>Gratuito</span></div>
+    <div><b>Bedrock</b><span>Android e mais</span></div>
+  </div>
+</div></header>
 
-    <!-- Card 1 -->
-    <div class="card">
-      <div>
-        <span class="card-version">Minecraft Bedrock</span>
-        <h3>Bosses Rise</h3>
-        <p>Adiciona novos bosses colossais, itens e mecânicas novas.</p>
+<main class="wrap">
+  <div class="tabs" role="tablist">
+    <button class="tab on" data-tab="downloads" role="tab">📥 Downloads</button>
+    <button class="tab" data-tab="sugerir" role="tab">💡 Sugerir addon</button>
+  </div>
+  <div data-pane="downloads">
+  <section id="downloads">
+    <h2>DOWNLOADS</h2>
+    <div class="tools">
+      <div class="chips" id="chips">
+        <button class="chip on" data-f="todos">Todos</button>
+        <button class="chip" data-f="addon">Addons</button>
+        <button class="chip" data-f="textura">Texturas</button>
+        <button class="chip" data-f="app">Apps</button>
       </div>
-      <a href="https://www.mediafire.com/file/cxlvmf39e8h47et/Bosses_Rise_Add-On_%2528addon%2529.mcaddon/file" target="_blank" class="btn-mediafire">Baixar no Mediafire</a>
+      <input class="search" id="q" type="search" placeholder="Buscar mod..." aria-label="Buscar mod">
     </div>
+    <div class="grid" id="grid"></div>
+    <p class="empty" id="empty">Nenhum mod encontrado. Tente outra busca.</p>
+  </section>
 
-    <!-- Card 2 -->
-    <div class="card">
-      <div>
-        <span class="card-version">Minecraft Bedrock</span>
-        <h3>Mod Viltrumite</h3>
-        <p>Adiciona Viltrumite, Capitão Pátria e alguns bosses.</p>
+  <section>
+    <div class="yt">
+      <h2>VÍDEOS E TUTORIAIS</h2>
+      <p>Veja cada mod em ação, tutoriais de instalação e novidades toda semana no canal.</p>
+      <a class="btn btn-yt yt-link" target="_blank" rel="noopener">▶ Acessar o canal</a>
+    </div>
+  </section>
+
+  <section class="how" id="como">
+    <h2>COMO INSTALAR</h2>
+    <ol>
+      <li><b>Baixe</b>Clique em baixar e abra o Mediafire.</li>
+      <li><b>Abra o arquivo</b>Toque no .mcaddon ou .mcpack baixado.</li>
+      <li><b>Importe</b>O Minecraft abre e importa sozinho.</li>
+      <li><b>Ative no mundo</b>Em Pacotes, ative o Behavior e o Resource Pack.</li>
+    </ol>
+  </section>
+  </div>
+
+  <div data-pane="sugerir" hidden>
+  <section id="sugerir">
+    <h2>SUGERIR ADDON</h2>
+    <p class="lead">Não achou o que procurava? Conte qual addon, textura ou app você quer ver aqui.</p>
+    <form class="form" id="sform" autocomplete="off">
+      <label>Seu nome (opcional)<input id="s-nome" type="text" maxlength="60"></label>
+      <label>Nome do addon *<input id="s-addon" type="text" maxlength="100" required></label>
+      <label>Link ou onde encontrar (opcional)<input id="s-link" type="text" maxlength="300" placeholder="https://"></label>
+      <label>Por que ele é legal?<textarea id="s-obs" rows="3" maxlength="400"></textarea></label>
+      <button class="btn btn-main" type="submit">Preparar sugestão</button>
+    </form>
+    <div class="done" id="sdone" hidden>
+      <b>Sugestão pronta! Escolha como enviar:</b>
+      <pre id="smsg"></pre>
+      <div class="cta" style="justify-content:flex-start">
+        <a class="btn btn-main" id="s-wa" target="_blank" rel="noopener" hidden>Enviar no WhatsApp</a>
+        <button class="btn btn-ghost" id="s-copy" type="button">Copiar texto</button>
+        <a class="btn btn-yt yt-link" target="_blank" rel="noopener">Comentar no YouTube</a>
       </div>
-      <a href="https://www.mediafire.com/file/scns0e8wbsrnhmu/%255BAqua%255DViltrumate_adodn_V1.3.2%255Bfix_bug%255D.mcaddon/file" target="_blank" class="btn-mediafire">Baixar no Mediafire</a>
     </div>
+  </section>
+  </div>
+</main>
 
-    <!-- Card 3 -->
-    <div class="card">
-      <div>
-        <span class="card-version">Minecraft Bedrock</span>
-        <h3>Secrets of Berk</h3>
-        <p>Adiciona uma infinidade de dragões fiéis ao filme.</p>
-      </div>
-      <a href="https://www.mediafire.com/file/jmndofz8yzhtvno/Secrets_Of_Berk_V1.mcaddon/file" target="_blank" class="btn-mediafire">Baixar no Mediafire</a>
-    </div>
+<footer><div class="wrap">
+  <div class="f"><a href="#topo">Topo</a><a class="yt-link" target="_blank" rel="noopener">YouTube</a></div>
+  <p>© <span id="yr">2026</span> Super Aldeão. Não afiliado à Mojang ou à Microsoft. Os mods pertencem aos seus respectivos criadores.</p>
+</div></footer>
 
-    <!-- Card 4 -->
-    <div class="card">
-      <div>
-        <span class="card-version">Minecraft Bedrock</span>
-        <h3>Shader Textura para Bedrock</h3>
-        <p>Uma textura que simula uma shader para seu Bedrock.</p>
-      </div>
-      <a href="https://www.mediafire.com/file/jzz91azu0cxiadu/newb-classic-16.54-merged.mcpack/file" target="_blank" class="btn-mediafire">Baixar no Mediafire</a>
-    </div>
+<script>
+var YOUTUBE_URL = "https://youtube.com/@legendasminecraftlegensofm-d2f";
+// Número do WhatsApp com DDI e DDD (ex: 5569999999999) para receber sugestões. Deixe vazio para ocultar o botão.
+var CONTACT_WHATSAPP = "";
+// Cole aqui o link CSV da sua planilha (Arquivo > Compartilhar > Publicar na web > CSV). Vazio = usa a lista abaixo.
+var SHEET_CSV_URL = "https://docs.google.com/spreadsheets/d/e/2PACX-1vSg2d8JjIKVAWgsMD4BAIP4T8nA3rctc610xJo1u0WALy-SJyJpLyt_j7p2g-CTfiRSUIRr3k3j7BcP/pub?gid=1898863885&single=true&output=csv";
 
-    <!-- Card 5 -->
-    <div class="card">
-      <div>
-        <span class="card-version">Minecraft Bedrock</span>
-        <h3>Mowzie's Bedrock</h3>
-        <p>O addon oficial adaptado para seu Bedrock.</p>
-      </div>
-      <a href="https://www.mediafire.com/file/2d27em8nzxjqt1j/Mowzie%25E2%2580%2599s_Mobs_Add-On_1.1_%2528addon%2529.mcaddon/file" target="_blank" class="btn-mediafire">Baixar no Mediafire</a>
-    </div>
+var MODS = [
+  {n:"Bosses Rise",t:"addon",i:"👹",d:"Adiciona novos bosses colossais, itens e mecânicas novas.",u:"https://www.mediafire.com/file/cxlvmf39e8h47et/Bosses_Rise_Add-On_%2528addon%2529.mcaddon/file"},
+  {n:"Mod Viltrumite",t:"addon",i:"🦸",d:"Adiciona Viltrumite, Capitão Pátria e alguns bosses.",u:"https://www.mediafire.com/file/scns0e8wbsrnhmu/%255BAqua%255DViltrumate_adodn_V1.3.2%255Bfix_bug%255D.mcaddon/file"},
+  {n:"Secrets of Berk",t:"addon",i:"🐉",d:"Adiciona uma infinidade de dragões fiéis ao filme.",u:"https://www.mediafire.com/file/jmndofz8yzhtvno/Secrets_Of_Berk_V1.mcaddon/file"},
+  {n:"Mowzie's Bedrock",t:"addon",i:"🗿",d:"O addon oficial adaptado para seu Bedrock.",u:"https://www.mediafire.com/file/2d27em8nzxjqt1j/Mowzie%25E2%2580%2599s_Mobs_Add-On_1.1_%2528addon%2529.mcaddon/file"},
+  {n:"Backrooms",t:"addon",i:"🚪",d:"Adiciona as Backrooms diretamente no seu Minecraft.",u:"https://www.mediafire.com/file/fcpz749wskgf9ch/BACKROOMS_Add-On_%2528addon%2529.mcaddon/file"},
+  {n:"Abyss Dimension",t:"addon",i:"🌑",d:"Adiciona uma nova dimensão repleta de desafios sombrios.",u:""},
+  {n:"Shader para Bedrock",t:"textura",i:"✨",d:"Uma textura que simula uma shader para seu Bedrock.",u:"https://www.mediafire.com/file/jzz91azu0cxiadu/newb-classic-16.54-merged.mcpack/file"},
+  {n:"Joya App",t:"app",i:"📱",d:"Sua mais nova rede social.",u:"https://www.mediafire.com/file/90z0qaqibgl91rh/Joya_%25281%2529.apk/file"}
+];
+var LABEL = {addon:"Addon Bedrock",textura:"Textura Bedrock",app:"App Android"};
+var filter = "todos", query = "";
+var grid = document.getElementById("grid"), empty = document.getElementById("empty");
 
-    <!-- Card 6 -->
-    <div class="card">
-      <div>
-        <span class="card-version">Minecraft Bedrock</span>
-        <h3>Backrooms</h3>
-        <p>Adiciona as Backrooms diretamente no seu Minecraft.</p>
-      </div>
-      <a href="https://www.mediafire.com/file/fcpz749wskgf9ch/BACKROOMS_Add-On_%2528addon%2529.mcaddon/file" target="_blank" class="btn-mediafire">Baixar no Mediafire</a>
-    </div>
+function esc(s){return s.replace(/[&<>"]/g,function(c){return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]})}
 
-    <!-- Card 7 -->
-    <div class="card">
-      <div>
-        <span class="card-version">Minecraft Bedrock</span>
-        <h3>Abyss Dimension</h3>
-        <p>Adiciona uma nova dimensão repleta de desafios sombrios.</p>
-      </div>
-      <!-- ATENÇÃO: Este link está igual ao do Backrooms, lembre-se de trocar pelo link correto do Abyss Dimension -->
-      <a href="https://www.mediafire.com/file/fcpz749wskgf9ch/BACKROOMS_Add-On_%2528addon%2529.mcaddon/file" target="_blank" class="btn-mediafire">Baixar no Mediafire</a>
-    </div>
+function render(){
+  var list = MODS.filter(function(m){
+    return (filter==="todos"||m.t===filter) && (m.n+" "+m.d).toLowerCase().indexOf(query)>-1;
+  });
+  grid.innerHTML = list.map(function(m){
+    var btn = m.u
+      ? '<a class="btn btn-main" href="'+m.u+'" target="_blank" rel="noopener">Baixar</a>'
+      : '<span class="btn" aria-disabled="true">Em breve</span>';
+    return '<article class="card"><div class="ico">'+m.i+'</div><span class="tag">'+LABEL[m.t]+'</span><h3>'+esc(m.n)+'</h3><p>'+esc(m.d)+'</p>'+btn+'</article>';
+  }).join("");
+  empty.style.display = list.length ? "none" : "block";
+}
 
-    <!-- Card 8 -->
-    <div class="card">
-      <div>
-        <span class="card-version">App / Android</span>
-        <h3>ToolCoin Nova Versão</h3>
-        <p>Baixe addons pagos de graça.</p>
-      </div>
-      <a href="https://www.mediafire.com/file/9xohu8gm1dnpv0e/ToolCoin+v1.6.2.apk/file" target="_blank" class="btn-mediafire">Baixar no Mediafire</a>
-    </div>
+document.getElementById("chips").addEventListener("click", function(e){
+  var b = e.target.closest(".chip"); if(!b) return;
+  document.querySelectorAll(".chip").forEach(function(c){c.classList.remove("on")});
+  b.classList.add("on"); filter = b.dataset.f; render();
+});
+document.getElementById("q").addEventListener("input", function(e){
+  query = e.target.value.trim().toLowerCase(); render();
+});
+document.querySelectorAll(".yt-link").forEach(function(a){a.href = YOUTUBE_URL});
+document.getElementById("n-total").textContent = MODS.filter(function(m){return m.u}).length;
+document.getElementById("yr").textContent = new Date().getFullYear();
+render();
 
-    <!-- Card 9 -->
-    <div class="card">
-      <div>
-        <span class="card-version">App / Android</span>
-        <h3>Joya App</h3>
-        <p>Sua mais nova rede social.</p>
-      </div>
-      <a href="https://www.mediafire.com/file/90z0qaqibgl91rh/Joya_%25281%2529.apk/file" target="_blank" class="btn-mediafire">Baixar no Mediafire</a>
-    </div>
+function parseCSV(t){
+  var rows=[],row=[],f="",q=false,i,c;
+  for(i=0;i<t.length;i++){
+    c=t[i];
+    if(q){ if(c==='"'){ if(t[i+1]==='"'){f+='"';i++} else q=false } else f+=c }
+    else if(c==='"') q=true;
+    else if(c===","){row.push(f);f=""}
+    else if(c==="\n"||c==="\r"){ if(c==="\r"&&t[i+1]==="\n")i++; row.push(f);f="";rows.push(row);row=[] }
+    else f+=c;
+  }
+  if(f!==""||row.length){row.push(f);rows.push(row)}
+  return rows;
+}
+function normTipo(x){
+  x=(x||"").toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g,"").trim();
+  if(x.indexOf("text")===0||x==="shader") return "textura";
+  if(x==="app"||x==="apps"||x==="apk") return "app";
+  return "addon";
+}
+function updateCount(){document.getElementById("n-total").textContent = MODS.filter(function(m){return m.u}).length}
+function loadSheet(){
+  if(!SHEET_CSV_URL) return;
+  grid.innerHTML = '<p class="empty" style="display:block">Carregando mods...</p>';
+  fetch(SHEET_CSV_URL).then(function(r){ if(!r.ok) throw 0; return r.text() }).then(function(txt){
+    var rows = parseCSV(txt), head = rows.shift().map(function(h){return h.trim().toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g,"")});
+    var col = function(n){return head.indexOf(n)};
+    var list = rows.filter(function(r){return (r[col("nome")]||"").trim()}).filter(function(r){
+      var a=(r[col("ativo")]||"sim").trim().toLowerCase(); return a!=="nao"&&a!=="n"&&a!=="false"&&a!=="0";
+    }).map(function(r){
+      var u=(r[col("link")]||"").trim();
+      return {n:r[col("nome")].trim(),t:normTipo(r[col("tipo")]),i:(r[col("emoji")]||"").trim()||"📦",d:(r[col("descricao")]||"").trim(),u:/^https:\/\//.test(u)?u:""};
+    });
+    if(list.length){ MODS=list; }
+    render(); updateCount();
+  }).catch(function(){ render(); updateCount(); });
+}
+loadSheet();
 
-  </main>
+function route(){
+  var sug = location.hash === "#sugerir";
+  document.querySelectorAll("[data-pane]").forEach(function(p){p.hidden = (p.dataset.pane === "sugerir") !== sug});
+  document.querySelectorAll(".tab").forEach(function(t){t.classList.toggle("on", (t.dataset.tab === "sugerir") === sug)});
+  var el = location.hash.length > 1 ? document.getElementById(location.hash.slice(1)) : null;
+  if(el) el.scrollIntoView();
+}
+window.addEventListener("hashchange", route);
+document.querySelectorAll(".tab").forEach(function(t){
+  t.addEventListener("click", function(){ location.hash = "#" + t.dataset.tab });
+});
+route();
 
-  <!-- RODAPÉ -->
-  <footer>
-    <p>© Super Aldeão - Todos os direitos reservados.</p>
-  </footer>
-
+var smsg = "";
+document.getElementById("sform").addEventListener("submit", function(e){
+  e.preventDefault();
+  var v = function(id){return document.getElementById(id).value.trim()};
+  smsg = "💡 Sugestão de addon para o Super Aldeão\n" +
+    "Nome: " + (v("s-nome") || "Anônimo") + "\n" +
+    "Addon: " + v("s-addon") + "\n" +
+    (v("s-link") ? "Link: " + v("s-link") + "\n" : "") +
+    (v("s-obs") ? "Obs: " + v("s-obs") : "");
+  document.getElementById("smsg").textContent = smsg;
+  var wa = document.getElementById("s-wa");
+  if(CONTACT_WHATSAPP){ wa.href = "https://wa.me/" + CONTACT_WHATSAPP + "?text=" + encodeURIComponent(smsg); wa.hidden = false; }
+  document.getElementById("sdone").hidden = false;
+});
+document.getElementById("s-copy").addEventListener("click", function(){
+  var b = this;
+  try{ navigator.clipboard.writeText(smsg).then(function(){ b.textContent = "Copiado!" }, function(){ b.textContent = "Selecione e copie o texto acima" }) }
+  catch(err){ b.textContent = "Selecione e copie o texto acima" }
+});
+</script>
 </body>
 </html>
