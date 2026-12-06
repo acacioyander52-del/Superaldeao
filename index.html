@@ -4,6 +4,20 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Super Aldeão | Central de Mods</title>
+<meta name="description" content="Addons, texturas e apps para Minecraft Bedrock. Baixe grátis e veja os tutoriais no nosso canal do YouTube.">
+<meta name="theme-color" content="#0a100b">
+<link rel="icon" type="image/png" href="icon-192.png">
+<link rel="apple-touch-icon" href="icon-192.png">
+<link rel="manifest" href="manifest.webmanifest">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="pt_BR">
+<meta property="og:site_name" content="Super Aldeão">
+<meta property="og:title" content="Super Aldeão | Central de Mods">
+<meta property="og:description" content="Addons, texturas e apps para Minecraft Bedrock. Baixe grátis!">
+<!-- TROQUE pelo endereço real do seu site (precisa ser o link completo, com https://) -->
+<meta property="og:image" content="https://SEUSITE.com.br/capa-compartilhar.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://SEUSITE.com.br/capa-compartilhar.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&family=Rajdhani:wght@500;600;700&display=swap" rel="stylesheet">
@@ -66,6 +80,17 @@ h2{font-family:'Press Start 2P',monospace;font-size:1.05rem;color:var(--accent);
 .how li{counter-increment:s;background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:20px 20px 20px 64px;position:relative;color:var(--muted)}
 .how li::before{content:counter(s);position:absolute;left:18px;top:50%;transform:translateY(-50%);width:34px;height:34px;border-radius:8px;background:var(--accent);color:var(--onaccent);display:grid;place-items:center;font-family:'Press Start 2P',monospace;font-size:.8rem}
 .how li b{color:var(--text);display:block}
+.cover{margin:-22px -22px 4px;height:150px;overflow:hidden;border-radius:13px 13px 0 0;background:var(--surface2)}
+.cover img{width:100%;height:100%;object-fit:cover;display:block;transition:transform .3s}
+.card:hover .cover img{transform:scale(1.05)}
+.badges{display:flex;gap:6px;flex-wrap:wrap;align-items:center}
+.badge-new,.badge-hot{font-size:.78rem;font-weight:700;padding:3px 9px;border-radius:6px}
+.badge-new{background:#facc15;color:#1a1400}
+.badge-hot{background:#f97316;color:#fff}
+.by{color:var(--muted);font-size:.9rem}
+.acts{display:grid;gap:8px}
+.sel{flex:none;width:auto;min-width:170px;cursor:pointer}
+.dl{color:var(--accent2);font-weight:700;font-size:.95rem}
 .tabs{display:flex;gap:10px;justify-content:center;margin:10px 0 18px;flex-wrap:wrap}
 .tab{background:var(--surface);border:1px solid var(--line);color:var(--text);padding:12px 22px;border-radius:12px;font-family:inherit;font-weight:700;font-size:1.05rem;cursor:pointer;transition:.2s}
 .tab:hover{border-color:var(--accent)}
@@ -102,6 +127,7 @@ footer a:hover{color:var(--accent)}
   <div class="cta">
     <a class="btn btn-main" href="#downloads">Ver downloads</a>
     <a class="btn btn-yt yt-link" target="_blank" rel="noopener">▶ Inscreva-se no canal</a>
+    <button class="btn btn-ghost" id="install" type="button" hidden>📲 Instalar app</button>
   </div>
   <div class="stats">
     <div><b id="n-total">0</b><span>Downloads</span></div>
@@ -126,6 +152,11 @@ footer a:hover{color:var(--accent)}
         <button class="chip" data-f="app">Apps</button>
       </div>
       <input class="search" id="q" type="search" placeholder="Buscar mod..." aria-label="Buscar mod">
+      <select class="search sel" id="sort" aria-label="Ordenar">
+        <option value="padrao">Ordem padrão</option>
+        <option value="baixados">Mais baixados</option>
+        <option value="recentes">Mais recentes</option>
+      </select>
     </div>
     <div class="grid" id="grid"></div>
     <p class="empty" id="empty">Nenhum mod encontrado. Tente outra busca.</p>
@@ -184,6 +215,9 @@ var YOUTUBE_URL = "https://youtube.com/@legendasminecraftlegensofm-d2f";
 // Número do WhatsApp com DDI e DDD (ex: 5569999999999) para receber sugestões. Deixe vazio para ocultar o botão.
 var CONTACT_WHATSAPP = "";
 // Cole aqui o link CSV da sua planilha (Arquivo > Compartilhar > Publicar na web > CSV). Vazio = usa a lista abaixo.
+// Contador de downloads (Supabase). Vazio = sem contador.
+var SUPABASE_URL = "https://onnllermzxcobmdcacdl.supabase.co";
+var SUPABASE_KEY = "sb_publishable_09HNXSdrkT3IxKqVpEiFoA_GLQOQzNh";
 var SHEET_CSV_URL = "https://docs.google.com/spreadsheets/d/e/2PACX-1vSg2d8JjIKVAWgsMD4BAIP4T8nA3rctc610xJo1u0WALy-SJyJpLyt_j7p2g-CTfiRSUIRr3k3j7BcP/pub?gid=1898863885&single=true&output=csv";
 
 var MODS = [
@@ -198,22 +232,44 @@ var MODS = [
 ];
 var LABEL = {addon:"Addon Bedrock",textura:"Textura Bedrock",app:"App Android"};
 var filter = "todos", query = "";
+var COUNTS = {};
 var grid = document.getElementById("grid"), empty = document.getElementById("empty");
 
 function esc(s){return s.replace(/[&<>"]/g,function(c){return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]})}
 
+var sortBy = "padrao";
+function parseDate(x){
+  x=(x||"").trim(); var m=x.match(/^(\d{4})-(\d{2})-(\d{2})$/), d;
+  if(m) d=new Date(+m[1],+m[2]-1,+m[3]);
+  else if((m=x.match(/^(\d{1,2})\/(\d{1,2})\/(\d{4})$/))) d=new Date(+m[3],+m[2]-1,+m[1]);
+  return d&&!isNaN(d)?d.getTime():0;
+}
 function render(){
   var list = MODS.filter(function(m){
     return (filter==="todos"||m.t===filter) && (m.n+" "+m.d).toLowerCase().indexOf(query)>-1;
   });
+  var top = "", max = 0;
+  MODS.forEach(function(m){var c=COUNTS[slug(m.n)]||0; if(m.u&&c>max){max=c;top=slug(m.n)}});
+  if(sortBy==="baixados") list = list.slice().sort(function(a,b){return (COUNTS[slug(b.n)]||0)-(COUNTS[slug(a.n)]||0)});
+  else if(sortBy==="recentes") list = list.slice().sort(function(a,b){return parseDate(b.dt)-parseDate(a.dt)});
   grid.innerHTML = list.map(function(m){
+    var s = slug(m.n), t = parseDate(m.dt);
     var btn = m.u
-      ? '<a class="btn btn-main" href="'+m.u+'" target="_blank" rel="noopener">Baixar</a>'
+      ? '<a class="btn btn-main" data-slug="'+s+'" href="'+m.u+'" target="_blank" rel="noopener">Baixar</a>'
       : '<span class="btn" aria-disabled="true">Em breve</span>';
-    return '<article class="card"><div class="ico">'+m.i+'</div><span class="tag">'+LABEL[m.t]+'</span><h3>'+esc(m.n)+'</h3><p>'+esc(m.d)+'</p>'+btn+'</article>';
+    var vid = m.v ? '<a class="btn btn-ghost" href="'+esc(m.v)+'" target="_blank" rel="noopener">▶ Ver vídeo</a>' : '';
+    var media = m.img
+      ? '<div class="cover"><img src="'+esc(m.img)+'" alt="'+esc(m.n)+'" loading="lazy" onerror="this.parentNode.style.display=\'none\'"></div>'
+      : '<div class="ico">'+m.i+'</div>';
+    var badges = (m.u&&t&&Date.now()-t<14*864e5?'<span class="badge-new">NOVO</span>':'')
+      + (SUPABASE_URL&&s===top?'<span class="badge-hot">🔥 Mais baixado</span>':'');
+    var dl = SUPABASE_URL&&m.u ? '<span class="dl">⬇ '+(COUNTS[s]||0).toLocaleString("pt-BR")+' downloads</span>' : '';
+    return '<article class="card">'+media+'<div class="badges"><span class="tag">'+LABEL[m.t]+'</span>'+badges+'</div><h3>'+esc(m.n)+'</h3><p>'+esc(m.d)+'</p>'
+      + (m.a?'<span class="by">Por '+esc(m.a)+'</span>':'') + dl + '<div class="acts">'+btn+vid+'</div></article>';
   }).join("");
   empty.style.display = list.length ? "none" : "block";
 }
+document.getElementById("sort").addEventListener("change", function(e){ sortBy = e.target.value; render(); });
 
 document.getElementById("chips").addEventListener("click", function(e){
   var b = e.target.closest(".chip"); if(!b) return;
@@ -227,6 +283,31 @@ document.querySelectorAll(".yt-link").forEach(function(a){a.href = YOUTUBE_URL})
 document.getElementById("n-total").textContent = MODS.filter(function(m){return m.u}).length;
 document.getElementById("yr").textContent = new Date().getFullYear();
 render();
+
+function slug(n){return n.toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g,"").replace(/[^a-z0-9]+/g,"-").replace(/^-|-$/g,"")}
+function sb(path,opt){
+  opt = opt||{}; opt.headers = {apikey:SUPABASE_KEY,"Content-Type":"application/json"};
+  if(/^eyJ/.test(SUPABASE_KEY)) opt.headers.Authorization = "Bearer "+SUPABASE_KEY;
+  return fetch(SUPABASE_URL+"/rest/v1/"+path,opt);
+}
+function loadCounts(){
+  if(!SUPABASE_URL) return;
+  sb("downloads?select=slug,total").then(function(r){return r.json()}).then(function(rows){
+    if(!Array.isArray(rows)){ console.error("Contador: o Supabase recusou a leitura:", rows); return; }
+    rows.forEach(function(r){COUNTS[r.slug]=r.total});
+    render();
+  }).catch(function(e){ console.error("Contador: falha ao conectar no Supabase", e); });
+}
+grid.addEventListener("click", function(e){
+  var a = e.target.closest("a[data-slug]"); if(!a || !SUPABASE_URL) return;
+  var s = a.dataset.slug, k = "dl_"+s;
+  try{ if(localStorage.getItem(k)) return; localStorage.setItem(k,"1") }catch(err){}
+  COUNTS[s] = (COUNTS[s]||0)+1;
+  sb("rpc/incrementar_download",{method:"POST",body:JSON.stringify({p_slug:s}),keepalive:true}).catch(function(){});
+  var c = a.parentNode.querySelector(".dl");
+  if(c) c.textContent = "⬇ "+COUNTS[s].toLocaleString("pt-BR")+" downloads";
+});
+loadCounts();
 
 function parseCSV(t){
   var rows=[],row=[],f="",q=false,i,c;
@@ -247,6 +328,7 @@ function normTipo(x){
   if(x==="app"||x==="apps"||x==="apk") return "app";
   return "addon";
 }
+function imgOk(x){return /^(https:\/\/|capas\/)/.test(x)?x:""}
 function updateCount(){document.getElementById("n-total").textContent = MODS.filter(function(m){return m.u}).length}
 function loadSheet(){
   if(!SHEET_CSV_URL) return;
@@ -258,7 +340,7 @@ function loadSheet(){
       var a=(r[col("ativo")]||"sim").trim().toLowerCase(); return a!=="nao"&&a!=="n"&&a!=="false"&&a!=="0";
     }).map(function(r){
       var u=(r[col("link")]||"").trim();
-      return {n:r[col("nome")].trim(),t:normTipo(r[col("tipo")]),i:(r[col("emoji")]||"").trim()||"📦",d:(r[col("descricao")]||"").trim(),u:/^https:\/\//.test(u)?u:""};
+      return {n:r[col("nome")].trim(),t:normTipo(r[col("tipo")]),i:(r[col("emoji")]||"").trim()||"📦",d:(r[col("descricao")]||"").trim(),u:/^https:\/\//.test(u)?u:"",img:imgOk((r[col("imagem")]||"").trim()),dt:(r[col("data")]||"").trim(),v:/^https:\/\//.test((r[col("video")]||"").trim())?r[col("video")].trim():"",a:(r[col("autor")]||"").trim()};
     });
     if(list.length){ MODS=list; }
     render(); updateCount();
@@ -278,6 +360,15 @@ document.querySelectorAll(".tab").forEach(function(t){
   t.addEventListener("click", function(){ location.hash = "#" + t.dataset.tab });
 });
 route();
+
+if("serviceWorker" in navigator){ window.addEventListener("load", function(){ navigator.serviceWorker.register("sw.js").catch(function(){}) }) }
+var deferredInstall = null, installBtn = document.getElementById("install");
+window.addEventListener("beforeinstallprompt", function(e){ e.preventDefault(); deferredInstall = e; installBtn.hidden = false; });
+installBtn.addEventListener("click", function(){
+  if(!deferredInstall) return;
+  deferredInstall.prompt(); deferredInstall = null; installBtn.hidden = true;
+});
+window.addEventListener("appinstalled", function(){ installBtn.hidden = true });
 
 var smsg = "";
 document.getElementById("sform").addEventListener("submit", function(e){
