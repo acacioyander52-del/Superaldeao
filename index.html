@@ -251,6 +251,35 @@ h2 i{width:16px;height:16px;flex:none;background-image:var(--t-ore);background-s
 .btn[disabled]{filter:grayscale(.5) brightness(.8);cursor:wait}
 .done pre{white-space:pre-wrap;word-break:break-word;font-family:inherit;color:var(--muted);background:#050807;border:3px solid #000;padding:14px}
 
+/* sugestões da comunidade */
+.sg-list{display:grid;gap:22px;max-width:760px}
+.sg{padding:0;overflow:hidden}
+.sg-top{display:flex;gap:16px;padding:18px 20px}
+.like{flex:none;display:grid;justify-items:center;align-content:start;gap:2px;min-width:60px;padding:8px 6px;font-family:inherit;font-size:1.05rem;font-weight:700;color:var(--muted);background:#101512;border:3px solid #000;cursor:pointer;box-shadow:inset 2px 2px 0 rgba(255,255,255,.12),inset -2px -2px 0 rgba(0,0,0,.35);height:fit-content}
+.like:hover{color:#fff}
+.like.on{color:#04130b;background-image:var(--t-noise),linear-gradient(#37e08f,#119a5c);background-size:64px,auto}
+.like[disabled]{opacity:.7;cursor:wait}
+.sg-body{flex:1;min-width:0}
+.sg-h{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+.sg-h h3{font-size:1.4rem;line-height:1.2;text-shadow:2px 2px 0 rgba(0,0,0,.4);word-break:break-word}
+.stt{font-size:.72rem;font-weight:700;padding:2px 9px;border:2px solid #000;text-transform:uppercase;letter-spacing:.6px;color:#fff;background:#4a524e}
+.stt-and{background:#3b6fe0}
+.stt-ok{background:#2fdc8a;color:#04130b}
+.sg-by{color:var(--muted);font-size:.9rem;margin-top:2px}
+.sg-obs{color:var(--text);margin-top:8px;word-break:break-word;white-space:pre-wrap}
+.sg-link{color:#8fb0ff;font-size:.92rem;margin-top:6px;word-break:break-all}
+.cm-toggle{margin-top:12px;background:none;border:0;color:var(--em);font-family:inherit;font-weight:700;font-size:1rem;cursor:pointer;padding:0}
+.cm-toggle:hover{color:#fff}
+.cm{border-top:2px dashed rgba(255,255,255,.12);padding:14px 20px 18px;background:rgba(0,0,0,.25);display:grid;gap:10px}
+.cm-item{background:#0b110e;border:2px solid #000;padding:8px 12px}
+.cm-item b{color:var(--em)}
+.cm-item small{color:var(--muted);margin-left:6px}
+.cm-item p{word-break:break-word;white-space:pre-wrap}
+.cm-none{color:var(--muted)}
+.cm .form{padding:6px 0 0;gap:10px}
+.cm .form .btn{justify-self:start}
+@media(max-width:520px){.tab{padding:12px 12px;font-size:.88rem}.sg-top{padding:14px}.cm{padding:12px 14px 16px}}
+
 /* rodapé */
 footer{margin-top:50px;border-top:4px solid #6a6a6a;box-shadow:0 -4px 0 #000;background-color:#1a1a1a;background-image:linear-gradient(rgba(6,8,7,.82),rgba(6,8,7,.82)),var(--t-bed);background-size:auto,64px;image-rendering:pixelated;padding:40px 0 28px}
 footer *{image-rendering:auto}
@@ -277,6 +306,7 @@ footer *{image-rendering:auto}
   <a class="logo" href="#topo"><i></i><span>SUPER <b>ALDEÃO</b></span></a>
   <div class="links">
     <a href="#downloads">Downloads</a>
+    <a href="#sugestoes">Sugestões</a>
     <a href="#sugerir">Sugerir</a>
     <a href="#como">Instalar</a>
     <a class="pill yt-link" target="_blank" rel="noopener">▶ YouTube</a>
@@ -310,6 +340,7 @@ footer *{image-rendering:auto}
 <main class="wrap">
   <div class="tabs" role="tablist">
     <button class="tab on" data-tab="downloads" role="tab">Downloads</button>
+    <button class="tab" data-tab="sugestoes" role="tab">Sugestões</button>
     <button class="tab" data-tab="sugerir" role="tab">Sugerir addon</button>
   </div>
 
@@ -361,11 +392,27 @@ footer *{image-rendering:auto}
   </section>
   </div>
 
+  <div data-pane="sugestoes" hidden>
+  <section id="sugestoes">
+    <div class="sh"><h2><i></i>SUGESTÕES</h2><span class="sub">Curta e comente: as mais curtidas chegam primeiro</span></div>
+    <div class="xp" style="--w:50%"></div>
+    <div class="tools panel">
+      <select class="search sel" id="sg-sort" aria-label="Ordenar sugestões">
+        <option value="curtidas">Mais curtidas</option>
+        <option value="recentes">Mais recentes</option>
+      </select>
+      <a class="btn btn-main" href="#sugerir">+ Sugerir addon</a>
+    </div>
+    <p class="st" id="sg-st"></p>
+    <div class="sg-list" id="sg-list"></div>
+  </section>
+  </div>
+
   <div data-pane="sugerir" hidden>
   <section id="sugerir">
     <div class="sh"><h2><i></i>SUGERIR ADDON</h2></div>
     <div class="xp" style="--w:30%"></div>
-    <p class="lead2">Não achou o que procurava? Conte qual addon, textura ou app você quer ver aqui. A sugestão vai direto para a nossa lista.</p>
+    <p class="lead2">Não achou o que procurava? Conte qual addon, textura ou app você quer ver aqui. Ela aparece na aba Sugestões na hora, e o pessoal pode curtir e comentar.</p>
     <div class="book panel">
       <div class="bookh">📖 LIVRO DE SUGESTÕES</div>
       <form class="form" id="sform" autocomplete="off">
@@ -396,7 +443,7 @@ footer *{image-rendering:auto}
 <footer><div class="wrap">
   <div class="fg">
     <div><h4>SUPER ALDEÃO</h4><p>Central de addons, texturas e apps para Minecraft Bedrock. Tudo gratuito e atualizado com frequência.</p></div>
-    <div><h4>NAVEGAR</h4><a href="#downloads">Downloads</a><a href="#como">Como instalar</a><a href="#sugerir">Sugerir addon</a></div>
+    <div><h4>NAVEGAR</h4><a href="#downloads">Downloads</a><a href="#como">Como instalar</a><a href="#sugestoes">Sugestões</a><a href="#sugerir">Sugerir addon</a></div>
     <div><h4>COMUNIDADE</h4><a class="yt-link" target="_blank" rel="noopener">Canal no YouTube</a><a href="#topo">Voltar ao topo</a></div>
   </div>
   <p class="copy">© <span id="yr">2026</span> Super Aldeão. Não afiliado à Mojang ou à Microsoft. Os mods pertencem aos seus respectivos criadores.</p>
@@ -577,10 +624,128 @@ function loadSheet(){
 }
 loadSheet();
 
+/* ===== Sugestões da comunidade: lista, curtidas e comentários ===== */
+var SUGS = [], CMS = {}, OPEN = {}, LIKED = {}, CID = null, sugLoaded = false, sugSort = "curtidas";
+try{ LIKED = JSON.parse(localStorage.getItem("sg_likes")||"{}") || {} }catch(err){ LIKED = {} }
+function saveLiked(){ try{ localStorage.setItem("sg_likes", JSON.stringify(LIKED)) }catch(err){} }
+function cid(){
+  if(CID) return CID;
+  try{ CID = localStorage.getItem("sg_cid") }catch(err){}
+  if(!CID){
+    CID = (window.crypto && crypto.randomUUID) ? crypto.randomUUID() : (String(Math.random()).slice(2) + String(Date.now()) + String(Math.random()).slice(2));
+    try{ localStorage.setItem("sg_cid", CID) }catch(err){}
+  }
+  return CID;
+}
+function fmtD(x){ var d = new Date(x); return isNaN(d) ? "" : d.toLocaleDateString("pt-BR") }
+function sttHTML(s){
+  s = s || "Pedido";
+  var c = s === "Adicionado" ? "ok" : s === "Em andamento" ? "and" : "ped";
+  return '<span class="stt stt-'+c+'">'+(s==="Adicionado"?"✅ ":"")+esc(String(s))+'</span>';
+}
+function cmHTML(id){
+  var list = CMS[id] || [];
+  var items = list.length ? list.map(function(c){
+    return '<div class="cm-item"><b>'+esc(String(c.nome||"Anônimo"))+'</b><small>'+fmtD(c.created_at)+'</small><p>'+esc(String(c.texto||""))+'</p></div>';
+  }).join("") : '<p class="cm-none">Ninguém comentou ainda. Seja o primeiro!</p>';
+  return '<div class="cm">'+items+
+    '<form class="cm-form form" data-id="'+esc(id)+'" autocomplete="off">'+
+    '<input class="c-nome" type="text" maxlength="40" placeholder="Seu nome (opcional)" aria-label="Seu nome">'+
+    '<textarea class="c-txt" rows="2" maxlength="300" placeholder="Escreva um comentário..." aria-label="Comentário" required></textarea>'+
+    '<p class="st c-st" role="alert"></p>'+
+    '<button class="btn btn-main" type="submit">Comentar</button></form></div>';
+}
+function renderSugs(){
+  var box = document.getElementById("sg-list"), st = document.getElementById("sg-st");
+  var arr = SUGS.slice();
+  arr.sort(function(a,b){
+    var ta = new Date(a.created_at)||0, tb = new Date(b.created_at)||0;
+    if(sugSort === "recentes") return tb - ta;
+    return (b.likes||0) - (a.likes||0) || (tb - ta);
+  });
+  if(!arr.length){ box.innerHTML = ""; st.style.color = "var(--muted)"; st.textContent = "Ainda não tem sugestões. Seja o primeiro a sugerir um addon!"; return; }
+  st.textContent = "";
+  box.innerHTML = arr.map(function(s){
+    var id = String(s.id), n = (CMS[id]||[]).length;
+    return '<article class="sg panel"><div class="sg-top">'+
+      '<button type="button" class="like'+(LIKED[id]?' on':'')+'" data-like="'+esc(id)+'" aria-label="Curtir"><span>👍</span><b>'+(s.likes||0)+'</b></button>'+
+      '<div class="sg-body"><div class="sg-h"><h3>'+esc(String(s.addon||""))+'</h3>'+sttHTML(s.status)+'</div>'+
+      '<div class="sg-by">por '+esc(String(s.nome||"Anônimo"))+(s.created_at?' · '+fmtD(s.created_at):'')+'</div>'+
+      (s.obs?'<p class="sg-obs">'+esc(String(s.obs))+'</p>':'')+
+      (s.link?'<p class="sg-link">🔗 '+esc(String(s.link))+'</p>':'')+
+      '<button type="button" class="cm-toggle" data-cm="'+esc(id)+'">💬 Comentários ('+n+')</button></div></div>'+
+      (OPEN[id]?cmHTML(id):'')+'</article>';
+  }).join("");
+}
+function loadSugs(){
+  sugLoaded = true;
+  var st = document.getElementById("sg-st");
+  if(!SUPABASE_URL){ st.textContent = "As sugestões não estão disponíveis agora."; return; }
+  st.style.color = "var(--muted)"; st.textContent = "Carregando...";
+  Promise.all([
+    sb("sugestoes?select=id,nome,addon,link,obs,created_at,likes,status&order=likes.desc,created_at.desc&limit=100").then(function(r){return r.json()}),
+    sb("comentarios?select=id,sugestao_id,nome,texto,created_at&order=created_at.asc&limit=1000").then(function(r){return r.json()}).catch(function(){return []})
+  ]).then(function(res){
+    if(!Array.isArray(res[0])){ console.error("Sugestões: leitura recusada", res[0]); st.style.color = ""; st.textContent = "Não consegui carregar as sugestões agora. Tente de novo mais tarde."; return; }
+    SUGS = res[0]; CMS = {};
+    if(Array.isArray(res[1])) res[1].forEach(function(c){ var k = String(c.sugestao_id); (CMS[k] = CMS[k] || []).push(c) });
+    renderSugs();
+  }).catch(function(err){ console.error("Sugestões: falha ao conectar", err); st.style.color = ""; st.textContent = "Não consegui carregar as sugestões agora."; });
+}
+function setLikeUI(btn, s, id){
+  btn.classList.toggle("on", !!LIKED[id]);
+  btn.querySelector("b").textContent = s.likes || 0;
+}
+function toggleLike(btn){
+  var id = btn.dataset.like, s = SUGS.filter(function(x){return String(x.id) === id})[0];
+  if(!s || btn.disabled) return;
+  var was = !!LIKED[id], oldLikes = s.likes || 0;
+  btn.disabled = true;
+  s.likes = Math.max(0, oldLikes + (was ? -1 : 1));
+  if(was) delete LIKED[id]; else LIKED[id] = 1;
+  saveLiked(); setLikeUI(btn, s, id);
+  sb("rpc/alternar_curtida",{method:"POST",body:JSON.stringify({p_id:id,p_cliente:cid()})})
+    .then(function(r){ if(!r.ok) throw new Error("http "+r.status); return r.json() })
+    .then(function(n){ if(typeof n === "number"){ s.likes = n; setLikeUI(btn, s, id) } })
+    .catch(function(err){
+      console.error("Curtida falhou", err);
+      s.likes = oldLikes; if(was) LIKED[id] = 1; else delete LIKED[id];
+      saveLiked(); setLikeUI(btn, s, id);
+    })
+    .then(function(){ btn.disabled = false });
+}
+(function(){
+  var list = document.getElementById("sg-list");
+  list.addEventListener("click", function(e){
+    var lb = e.target.closest("[data-like]"); if(lb){ toggleLike(lb); return; }
+    var cb = e.target.closest("[data-cm]"); if(cb){ var id = cb.dataset.cm; OPEN[id] = !OPEN[id]; renderSugs(); }
+  });
+  list.addEventListener("submit", function(e){
+    var f = e.target.closest("form.cm-form"); if(!f) return;
+    e.preventDefault();
+    var id = f.dataset.id, st = f.querySelector(".c-st"), btn = f.querySelector("button");
+    var nome = f.querySelector(".c-nome").value.trim().slice(0,40), txt = f.querySelector(".c-txt").value.trim().slice(0,300);
+    st.textContent = "";
+    if(!txt){ st.textContent = "Escreva um comentário."; return; }
+    try{ if(Date.now() - (+localStorage.getItem("cm_t")||0) < 20000){ st.textContent = "Calma! Espere alguns segundos antes de comentar de novo."; return; } }catch(err){}
+    btn.disabled = true; btn.textContent = "Enviando...";
+    sb("comentarios",{method:"POST",headers:{Prefer:"return=minimal"},body:JSON.stringify({sugestao_id:id,nome:nome||null,texto:txt})})
+      .then(function(r){ if(!r.ok) throw new Error("http "+r.status);
+        try{ localStorage.setItem("cm_t", String(Date.now())) }catch(err){}
+        (CMS[id] = CMS[id] || []).push({nome:nome||null,texto:txt,created_at:new Date().toISOString()});
+        OPEN[id] = true; renderSugs();
+      })
+      .catch(function(err){ console.error("Comentário falhou", err); btn.disabled = false; btn.textContent = "Comentar"; st.textContent = "Não consegui enviar o comentário agora. Tente de novo."; });
+  });
+  document.getElementById("sg-sort").addEventListener("change", function(){ sugSort = this.value; renderSugs(); });
+})();
+
 function route(){
-  var sug = location.hash === "#sugerir";
-  document.querySelectorAll("[data-pane]").forEach(function(p){p.hidden = (p.dataset.pane === "sugerir") !== sug});
-  document.querySelectorAll(".tab").forEach(function(t){t.classList.toggle("on", (t.dataset.tab === "sugerir") === sug)});
+  var h = location.hash;
+  var pane = h === "#sugerir" ? "sugerir" : h === "#sugestoes" ? "sugestoes" : "downloads";
+  document.querySelectorAll("[data-pane]").forEach(function(p){p.hidden = p.dataset.pane !== pane});
+  document.querySelectorAll(".tab").forEach(function(t){t.classList.toggle("on", t.dataset.tab === pane)});
+  if(pane === "sugestoes" && !sugLoaded) loadSugs();
   var el = location.hash.length > 1 ? document.getElementById(location.hash.slice(1)) : null;
   if(el) el.scrollIntoView();
 }
@@ -618,7 +783,7 @@ function saveSug(d){
 function showDone(saved){
   document.getElementById("s-title").textContent = saved ? "✅ Sugestão enviada para o site!" : "⚠️ Não consegui salvar no site agora";
   document.getElementById("s-note").textContent = saved
-    ? "Obrigado! Quer reforçar? Você também pode mandar por um dos canais abaixo."
+    ? "Obrigado! Ela já está na aba Sugestões. Quer reforçar? Você também pode mandar por um dos canais abaixo."
     : "Sem problema, escolha um dos canais abaixo para enviar sua sugestão.";
   document.getElementById("smsg").textContent = smsg;
   document.getElementById("s-copy").textContent = "Copiar texto";
@@ -645,7 +810,7 @@ document.getElementById("sform").addEventListener("submit", function(e){
           function(err){ console.error("Sugestão: não salvou no banco", err); return false })
     .then(function(ok){
       sending = false; btn.disabled = false; btn.textContent = "Enviar sugestão";
-      if(ok) f.reset();
+      if(ok){ f.reset(); loadSugs(); }
       showDone(ok);
     });
 });
