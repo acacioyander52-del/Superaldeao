@@ -241,6 +241,14 @@ h2 i{width:16px;height:16px;flex:none;background-image:var(--t-ore);background-s
 .form input:focus,.form textarea:focus{outline-color:var(--em)}
 .lead2{color:var(--muted);margin:-6px 0 22px;font-size:1.15rem}
 .done{margin-top:28px;max-width:600px;padding:22px;display:grid;gap:14px;border-color:#000}
+.done b{font-size:1.25rem}
+.done .sub{margin-top:-6px}
+.chan{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:12px}
+.hp{position:absolute;left:-9999px;width:1px;height:1px;opacity:0;pointer-events:none}
+.st{color:#ffb4a8;font-weight:600}
+.st:empty{display:none}
+.btn-ig{--b1:#c13584;--b2:#7a1f8f}
+.btn[disabled]{filter:grayscale(.5) brightness(.8);cursor:wait}
 .done pre{white-space:pre-wrap;word-break:break-word;font-family:inherit;color:var(--muted);background:#050807;border:3px solid #000;padding:14px}
 
 /* rodapé */
@@ -357,7 +365,7 @@ footer *{image-rendering:auto}
   <section id="sugerir">
     <div class="sh"><h2><i></i>SUGERIR ADDON</h2></div>
     <div class="xp" style="--w:30%"></div>
-    <p class="lead2">Não achou o que procurava? Conte qual addon, textura ou app você quer ver aqui.</p>
+    <p class="lead2">Não achou o que procurava? Conte qual addon, textura ou app você quer ver aqui. A sugestão vai direto para a nossa lista.</p>
     <div class="book panel">
       <div class="bookh">📖 LIVRO DE SUGESTÕES</div>
       <form class="form" id="sform" autocomplete="off">
@@ -365,16 +373,20 @@ footer *{image-rendering:auto}
         <label>Nome do addon *<input id="s-addon" type="text" maxlength="100" required></label>
         <label>Link ou onde encontrar (opcional)<input id="s-link" type="text" maxlength="300" placeholder="https://"></label>
         <label>Por que ele é legal?<textarea id="s-obs" rows="3" maxlength="400"></textarea></label>
-        <button class="btn btn-main" type="submit">Preparar sugestão</button>
+        <input class="hp" id="s-site" name="website" type="text" tabindex="-1" autocomplete="off" aria-hidden="true">
+        <p class="st" id="s-st" role="alert"></p>
+        <button class="btn btn-main" id="s-send" type="submit">Enviar sugestão</button>
       </form>
     </div>
     <div class="done panel" id="sdone" hidden>
-      <b>Sugestão pronta! Escolha como enviar:</b>
+      <b id="s-title"></b>
+      <p class="sub" id="s-note"></p>
       <pre id="smsg"></pre>
-      <div class="cta">
+      <div class="chan">
+        <a class="btn btn-ig" id="s-ig" target="_blank" rel="noopener" data-copy hidden>Enviar no Direct</a>
         <a class="btn btn-main" id="s-wa" target="_blank" rel="noopener" hidden>Enviar no WhatsApp</a>
+        <a class="btn btn-yt yt-link" target="_blank" rel="noopener" data-copy>Comentar no YouTube</a>
         <button class="btn btn-ghost" id="s-copy" type="button">Copiar texto</button>
-        <a class="btn btn-yt yt-link" target="_blank" rel="noopener">Comentar no YouTube</a>
       </div>
     </div>
   </section>
@@ -394,6 +406,8 @@ footer *{image-rendering:auto}
 var YOUTUBE_URL = "https://youtube.com/@legendasminecraftlegensofm-d2f";
 // Número do WhatsApp com DDI e DDD (ex: 5569999999999) para receber sugestões. Deixe vazio para ocultar o botão.
 var CONTACT_WHATSAPP = "";
+// Seu usuário do Instagram, sem o @ (ex: superaldeao). Mostra o botão "Enviar no Direct". Deixe vazio para ocultar.
+var CONTACT_INSTAGRAM = "";
 // Cole aqui o link CSV da sua planilha (Arquivo > Compartilhar > Publicar na web > CSV). Vazio = usa a lista abaixo.
 // Contador de downloads (Supabase). Vazio = sem contador.
 var SUPABASE_URL = "https://onnllermzxcobmdcacdl.supabase.co";
@@ -502,7 +516,7 @@ render();
 
 function slug(n){return n.toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g,"").replace(/[^a-z0-9]+/g,"-").replace(/^-|-$/g,"")}
 function sb(path,opt){
-  opt = opt||{}; opt.headers = {apikey:SUPABASE_KEY,"Content-Type":"application/json"};
+  opt = opt||{}; opt.headers = Object.assign({apikey:SUPABASE_KEY,"Content-Type":"application/json"}, opt.headers||{});
   if(/^eyJ/.test(SUPABASE_KEY)) opt.headers.Authorization = "Bearer "+SUPABASE_KEY;
   return fetch(SUPABASE_URL+"/rest/v1/"+path,opt);
 }
@@ -585,24 +599,67 @@ installBtn.addEventListener("click", function(){
 });
 window.addEventListener("appinstalled", function(){ installBtn.hidden = true });
 
-var smsg = "";
+/* ===== Sugerir addon: salva no banco (Supabase) + canais extras ===== */
+var smsg = "", sending = false;
+function buildMsg(d){
+  return "💡 Sugestão de addon para o Super Aldeão\n" +
+    "Nome: " + (d.nome || "Anônimo") + "\n" +
+    "Addon: " + d.addon + "\n" +
+    (d.link ? "Link: " + d.link + "\n" : "") +
+    (d.obs ? "Obs: " + d.obs : "");
+}
+function copyText(t, ok, fail){
+  try{ navigator.clipboard.writeText(t).then(ok, fail) }catch(err){ fail() }
+}
+function saveSug(d){
+  return sb("sugestoes",{method:"POST",headers:{Prefer:"return=minimal"},body:JSON.stringify(d)})
+    .then(function(r){ if(!r.ok) throw new Error("http "+r.status) });
+}
+function showDone(saved){
+  document.getElementById("s-title").textContent = saved ? "✅ Sugestão enviada para o site!" : "⚠️ Não consegui salvar no site agora";
+  document.getElementById("s-note").textContent = saved
+    ? "Obrigado! Quer reforçar? Você também pode mandar por um dos canais abaixo."
+    : "Sem problema, escolha um dos canais abaixo para enviar sua sugestão.";
+  document.getElementById("smsg").textContent = smsg;
+  document.getElementById("s-copy").textContent = "Copiar texto";
+  var wa = document.getElementById("s-wa"), ig = document.getElementById("s-ig");
+  if(CONTACT_WHATSAPP){ wa.href = "https://wa.me/" + CONTACT_WHATSAPP + "?text=" + encodeURIComponent(smsg); wa.hidden = false; }
+  if(CONTACT_INSTAGRAM){ ig.href = "https://ig.me/m/" + encodeURIComponent(CONTACT_INSTAGRAM.replace(/^@/,"")); ig.hidden = false; }
+  var box = document.getElementById("sdone"); box.hidden = false;
+  try{ box.scrollIntoView({behavior:"smooth",block:"nearest"}) }catch(err){}
+}
 document.getElementById("sform").addEventListener("submit", function(e){
   e.preventDefault();
+  if(sending) return;
+  var f = e.target, st = document.getElementById("s-st"), btn = document.getElementById("s-send");
   var v = function(id){return document.getElementById(id).value.trim()};
-  smsg = "💡 Sugestão de addon para o Super Aldeão\n" +
-    "Nome: " + (v("s-nome") || "Anônimo") + "\n" +
-    "Addon: " + v("s-addon") + "\n" +
-    (v("s-link") ? "Link: " + v("s-link") + "\n" : "") +
-    (v("s-obs") ? "Obs: " + v("s-obs") : "");
-  document.getElementById("smsg").textContent = smsg;
-  var wa = document.getElementById("s-wa");
-  if(CONTACT_WHATSAPP){ wa.href = "https://wa.me/" + CONTACT_WHATSAPP + "?text=" + encodeURIComponent(smsg); wa.hidden = false; }
-  document.getElementById("sdone").hidden = false;
+  var d = {nome:v("s-nome").slice(0,60), addon:v("s-addon").slice(0,100), link:v("s-link").slice(0,300), obs:v("s-obs").slice(0,400)};
+  st.textContent = "";
+  if(!d.addon){ st.textContent = "Escreva o nome do addon."; return; }
+  smsg = buildMsg(d);
+  if(v("s-site")){ showDone(true); return; } /* campo escondido preenchido = robô: finge que deu certo */
+  try{ if(Date.now() - (+localStorage.getItem("sug_t")||0) < 60000){ st.textContent = "Calma! Espere um minutinho antes de enviar outra sugestão."; return; } }catch(err){}
+  sending = true; btn.disabled = true; btn.textContent = "Enviando...";
+  (SUPABASE_URL ? saveSug({nome:d.nome||null, addon:d.addon, link:d.link||null, obs:d.obs||null}) : Promise.reject(new Error("sem banco")))
+    .then(function(){ try{ localStorage.setItem("sug_t", String(Date.now())) }catch(err){} return true },
+          function(err){ console.error("Sugestão: não salvou no banco", err); return false })
+    .then(function(ok){
+      sending = false; btn.disabled = false; btn.textContent = "Enviar sugestão";
+      if(ok) f.reset();
+      showDone(ok);
+    });
 });
 document.getElementById("s-copy").addEventListener("click", function(){
   var b = this;
-  try{ navigator.clipboard.writeText(smsg).then(function(){ b.textContent = "Copiado!" }, function(){ b.textContent = "Selecione e copie o texto acima" }) }
-  catch(err){ b.textContent = "Selecione e copie o texto acima" }
+  copyText(smsg, function(){ b.textContent = "Copiado!" }, function(){ b.textContent = "Selecione e copie o texto acima" });
+});
+/* Direct e comentário do YouTube não aceitam texto pré-preenchido: copia antes de abrir */
+document.querySelectorAll("[data-copy]").forEach(function(a){
+  a.addEventListener("click", function(){
+    var n = document.getElementById("s-note");
+    copyText(smsg, function(){ n.textContent = "Texto copiado! É só colar na conversa ou no comentário." },
+                   function(){ n.textContent = "Copie o texto acima e cole na conversa ou no comentário." });
+  });
 });
 </script>
 </body>
